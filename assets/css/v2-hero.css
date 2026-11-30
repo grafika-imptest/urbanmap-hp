@@ -112,6 +112,6 @@ body[data-verze="2"] .v3-tmava .katalog-module__1b44Qq__burger span { background
 
 /* Póza s lupou: prolnutí dvou vrstev (bez problikávání), lupa zmenšená na stejnou velikost těla */
 .v3-maskot--ukazuje { transition: opacity .22s ease-out, transform .22s ease-out; }
-.v3-maskot--lupa { position: absolute; left: 40%; bottom: 0; width: 82%; height: auto; translate: -50% 0; opacity: 0; transform: scale(.96); transform-origin: 50% 100%; pointer-events: none; filter: drop-shadow(0 10px 14px #1d3b2a26); transition: opacity .22s ease-out, transform .22s ease-out; }
+.v3-maskot--lupa { position: absolute; left: 46%; bottom: 0; width: 96%; height: auto; translate: -50% 0; opacity: 0; transform: scale(.96); transform-origin: 50% 100%; pointer-events: none; filter: drop-shadow(0 10px 14px #1d3b2a26); transition: opacity .22s ease-out, transform .22s ease-out; }
 .je-lupa .v3-maskot--lupa { opacity: 1; transform: none; }
 .je-lupa .v3-maskot--ukazuje { opacity: 0; transform: scale(.97); }
