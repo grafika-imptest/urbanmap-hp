@@ -5,7 +5,7 @@ import { stranka, kartaProjektu, ikona, esc, media, zapis, mapa, bodProjektu, ci
 const M = (R, n) => `${R}assets/img/maskot/${n}.webp`;
 
 // Pastelové plochy kategorií (barvu ikony bere z tokenů katalogu)
-const PASTEL = { 'Rezidenční': '#fff1e8', 'Investiční': '#e8f6fb', 'Rekreační': '#e9f8ee', 'Luxusní': '#f3edff', 'Rodinné domy': '#fff8de' };
+const PASTEL = { 'Rezidenční': '#edf5f0', 'Investiční': '#e8f6fb', 'Rekreační': '#e9f8ee', 'Luxusní': '#f3edff', 'Rodinné domy': '#fff8de' };
 
 export function hpV2({ P, devs, obceSerazene, articles }) {
   // Generuje se ve variantě v2 (zapis ji uloží do /v2/ a přesměruje assets), proto R = ''
