@@ -170,7 +170,22 @@ export function nactiChrome(hpHtml) {
 // Odkazy z HP (už relativní k rootu) přepočteme na hloubku stránky.
 const prefixuj = (html, R) => (R ? html.replace(/(\s(?:href|src|action)=")(?!https?:|mailto:|tel:|#|\/\/|data:)([^"]*)"/g, (m, a, u) => `${a}${R}${u}"`) : html);
 
-export function stranka({ R = '', title, description = '', active = '', body, mapa = false, bodyAttr = '', ogImage = '', head = '', verze = '' }) {
+// Varianta webu: null = současná, 'v2' = „verze 2 s maskotem“ (stejné stránky v /v2/, jiný vzhled)
+let VARIANTA = null;
+export const nastavVariantu = (v) => { VARIANTA = v; };
+export const jeV2 = () => VARIANTA === 'v2';
+// Maskot Urbi jen ve verzi 2. Cestu doplní stranka() (@@R@@ → R), takže jde vložit i tam, kde R není po ruce.
+const ROZMER_URBI = { mava: 695, lupa: 746, klic: 712, zvonek: 643, ukazuje: 676 };
+export const urbi = (poza, cls = '') => (jeV2() ? `<img class="u-urbi u-urbi--${poza}${cls ? ' ' + cls : ''}" src="@@R@@assets/img/maskot/${poza}.webp" alt="" width="720" height="${ROZMER_URBI[poza] || 700}" loading="lazy" decoding="async"/>` : '');
+// Urbi s bublinou do úvodu podstránky
+export const urbiUvod = (poza, text) => (jeV2() ? `<div class="u-urbiuvod" aria-hidden="true"><span class="u-urbiuvod__bublina">${text}</span>${urbi(poza)}</div>` : '');
+
+export function stranka({ R = '', title, description = '', active = '', body, mapa = false, bodyAttr = '', ogImage = '', head = '' }) {
+  body = body.replaceAll('@@R@@', R);
+  if (jeV2()) {
+    head = `<link rel="stylesheet" href="${R}assets/css/v2.css"/><link rel="stylesheet" href="${R}assets/css/v2-podstranky.css"/>` + head;
+    bodyAttr += ' data-verze="2"';
+  }
   if (!chrome) throw new Error('nactiChrome() nezavoláno');
   let header = prefixuj(chrome.header, R);
   if (active) header = header.replace(new RegExp(`(<a class="${P}navOdkaz") (href="[^"]*${active}[^"]*")`), `$1 aria-current="page" $2`);
@@ -179,13 +194,14 @@ export function stranka({ R = '', title, description = '', active = '', body, ma
 ${chrome.css.map((h) => `<link rel="stylesheet" href="${R}${h}"/>`).join('')}
 <link rel="icon" type="image/svg+xml" href="${R}assets/img/logo/favicon.svg"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&amp;display=swap"/>
 <link rel="stylesheet" href="${R}assets/css/kopie.css"/><link rel="stylesheet" href="${R}assets/css/site.css"/>${head}
-${chrome.tema}</head><body ${bodyAttr}><main class="${P}stranka">${header}<div class="u-page">${body}</div>${prefixuj(chrome.footer, R)}${prefixuj(chrome.cookie, R)}</main>${verze ? prepinacVerze(R, verze) : ''}
+${chrome.tema}</head><body ${bodyAttr}><main class="${P}stranka">${header}<div class="u-page">${body}</div>${prefixuj(chrome.footer, R)}${prefixuj(chrome.cookie, R)}</main>
 ${dialogy()}
 ${mapa ? '<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>' : ''}<script>window.UM_R=${JSON.stringify(R)};</script><script src="${R}assets/js/kopie.js"></script><script src="${R}assets/js/site.js"></script></body></html>`;
 }
 
 // Přepínač verzí návrhu (vlevo dole) — současná HP vs. verze 2 (světlejší, s maskotem)
-export const prepinacVerze = (R, aktivni) => `<nav class="u-verze" aria-label="Verze návrhu"><span class="u-verze__popis">Návrh</span><a href="${R}index.html"${aktivni === '1' ? ' aria-current="page"' : ''}>Současná</a><a href="${R}v2/"${aktivni === '2' ? ' aria-current="page"' : ''}>Verze 2</a><a href="${R}v3/"${aktivni === '3' ? ' aria-current="page"' : ''}>Verze 3</a></nav>`;
+// K = cesta ke kořeni webu, cesta = adresář stránky (např. 'projekty/'), aby přepínač vedl na stejnou stránku v druhé verzi
+export const prepinacVerze = (K, aktivni, cesta = '') => `<nav class="u-verze" aria-label="Verze návrhu"><span class="u-verze__popis">Návrh</span><a href="${K}${cesta || 'index.html'}"${aktivni === '1' ? ' aria-current="page"' : ''}>Současná</a><a href="${K}v2/${cesta}"${aktivni === '2' ? ' aria-current="page"' : ''}>Verze 2 s maskotem</a></nav>`;
 
 // Společné dialogy: poptávka a hlídací pes. Nic neodesílají — náhled UI.
 function dialogy() {
@@ -258,7 +274,7 @@ export const drobecky = (R, items) => `<nav class="u-crumbs" aria-label="Drobeč
 
 // Pás „Hlídací pes“ — opakovaný lead na výpisech, lokalitách i v magazínu
 export function pasHlidani({ nadpis = 'Nový projekt vám neuteče', text = 'Nastavte si hlídání a jako první se dozvíte o projektech, které odpovídají vašemu hledání.', kontext = '' } = {}) {
-  return `<section class="u-band"><div class="u-band__text"><span class="u-eyebrow u-eyebrow--svetle">${ikona('zvonek')} Hlídací pes</span><h2 class="u-h2">${nadpis}</h2><p>${text}</p></div>
+  return `<section class="u-band">${urbi('zvonek')}<div class="u-band__text"><span class="u-eyebrow u-eyebrow--svetle">${ikona('zvonek')} Hlídací pes</span><h2 class="u-h2">${nadpis}</h2><p>${text}</p></div>
 <form class="u-band__form" data-hlidani-inline="${esc(kontext)}"><label class="u-pole u-pole--tmave"><span>E-mail</span><input type="email" name="email" placeholder="vas@email.cz" autocomplete="email" required/></label><button class="u-btn u-btn--primarni">Hlídat ${ikona('zvonek')}</button><p class="u-drobne">Bez spamu, odhlásit jde jedním klikem.</p></form></section>`;
 }
 
@@ -269,6 +285,17 @@ export function mapa(body, { vyska = '', id = '', zaber = 'cz', ukazka = false }
 export const bodProjektu = (p, R) => ({ id: p.id, lat: p.lat, lon: p.lon, n: p.name, c: cenaProjektu(p), h: `${R}projekt/${p.id}/`, i: p.images[0] ? R + media(p.images[0], 640) : '' });
 
 export function zapis(rel, html) {
+  const cesta = rel.replace(/index\.html$/, '');
+  const hloubka = (rel.match(/\//g) || []).length;
+  if (jeV2()) {
+    // Stránka leží o úroveň hlouběji (v2/…): odkazy mezi stránkami zůstanou uvnitř v2, jen assets míří o patro výš
+    const R = '../'.repeat(hloubka);
+    const re = new RegExp('(?<![./A-Za-z0-9_-])' + R.replace(/\./g, '\\.') + 'assets/', 'g');
+    html = html.replace(re, R + '../assets/');
+    rel = 'v2/' + rel;
+  }
+  const K = '../'.repeat(hloubka + (jeV2() ? 1 : 0));
+  html = html.replace('</main>', '</main>' + prepinacVerze(K, jeV2() ? '2' : '1', cesta));
   const f = path.join(PUB, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, html);

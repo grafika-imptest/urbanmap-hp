@@ -1,0 +1,94 @@
+/* Urbanmap — verze 2 s maskotem: podstránky (/v2/…) ve stejném stylu jako HP verze 2.
+   Teplá bílá, jemné mátové a meruňkové záře, zaoblené měkké karty, tmavě zelené CTA a maskot Urbi.
+   Načítá se jen ve verzi 2 (body[data-verze="2"]), současnou verzi neovlivní. */
+body[data-verze="2"] .katalog-module__1b44Qq__stranka { --k-r: 24px; --k-accent-soft: #eaf7ef; }
+
+/* Jemné záře v horní části každé podstránky */
+body[data-verze="2"] .u-page {
+  background:
+    radial-gradient(55% 520px at 8% 0%, #e2f5e9 0%, transparent 70%),
+    radial-gradient(45% 460px at 100% 0%, #ffeedd 0%, transparent 70%),
+    var(--v2-papir);
+}
+body[data-verze="2"] .u-h1 { letter-spacing: -.045em; }
+body[data-verze="2"] .u-eyebrow:not(.u-eyebrow--svetle) { color: var(--v2-zelena); font-weight: 700; }
+
+/* Tlačítka a odkazy */
+body[data-verze="2"] .u-btn { border-radius: 999px; }
+body[data-verze="2"] .u-btn--primarni { background: var(--v2-zelena); color: #fff; box-shadow: 0 12px 26px -14px #088e45b3, inset 0 1px 0 #ffffff2e; transition: transform .2s, box-shadow .2s, background-color .2s; }
+body[data-verze="2"] .u-btn--primarni:hover { background: var(--v2-zelena-2); transform: translateY(-2px); box-shadow: 0 18px 34px -14px #088e45cc, inset 0 1px 0 #ffffff2e; }
+body[data-verze="2"] .u-fchip, body[data-verze="2"] .u-fbtn-konf, body[data-verze="2"] .u-fdrop > button { border-radius: 999px; }
+body[data-verze="2"] .u-fdrop__panel, body[data-verze="2"] .u-dialog__okno { border-radius: 24px; box-shadow: var(--v2-stin), 0 0 0 1px #0000000a; }
+
+/* Karty projektů, lokalit, developerů a článků: bez rámečku, měkký stín, výraznější zaoblení */
+body[data-verze="2"] .u-pcard, body[data-verze="2"] .u-lokkarta, body[data-verze="2"] .u-devkarta, body[data-verze="2"] .u-kattile, body[data-verze="2"] .u-konfcta,
+body[data-verze="2"] .u-leadbox, body[data-verze="2"] .u-kalk, body[data-verze="2"] .u-kpi > *, body[data-verze="2"] .u-minikarta, body[data-verze="2"] .u-devblok {
+  border-color: transparent; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px #0000000a, 0 14px 40px -28px #1d3b2a4d;
+}
+body[data-verze="2"] .u-pcard:hover, body[data-verze="2"] .u-lokkarta:hover, body[data-verze="2"] .u-devkarta:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px #0000000a, var(--v2-stin); }
+body[data-verze="2"] .u-pcard__foto { border-radius: 18px; margin: 6px 6px 0; overflow: hidden; }
+body[data-verze="2"] .u-pcard__zajem { border-radius: 999px; }
+body[data-verze="2"] .u-pcard__zajem:hover { background: var(--v2-zelena); border-color: var(--v2-zelena); }
+body[data-verze="2"] .u-magkarta__foto, body[data-verze="2"] .u-magkarta img, body[data-verze="2"] .u-clanek__foto { border-radius: 24px; }
+body[data-verze="2"] .u-kattile__ikona { border-radius: 14px; }
+
+/* Mapy: bílý lem a měkký stín jako na HP */
+body[data-verze="2"] .u-map { border-radius: 24px; box-shadow: 0 0 0 6px #fff, 0 30px 70px -40px #1d3b2a66; }
+body[data-verze="2"] .u-explorer__mapa .u-map { box-shadow: none; }
+
+/* Tabulky, FAQ, pole */
+body[data-verze="2"] .u-tabulka-obal, body[data-verze="2"] .u-faq details { border-radius: 20px; }
+body[data-verze="2"] .u-pole input, body[data-verze="2"] .u-pole textarea, body[data-verze="2"] .u-select { border-radius: 14px; }
+
+/* Tmavé CTA (hlídání, newsletter, pro developery, registrace): tmavě zelený přechod jako na HP verze 2 */
+body[data-verze="2"] .u-band, body[data-verze="2"] .u-cta-dev, body[data-verze="2"] .u-registrace, body[data-verze="2"] .u-newsletter {
+  background: radial-gradient(70% 90% at 100% 0%, #1f9a5933 0%, transparent 70%), linear-gradient(135deg, #05341d 0%, #0a4f2c 50%, #12723f 100%);
+  color: #fff; border-radius: 36px; box-shadow: 0 30px 70px -40px #05341dcc;
+}
+body[data-verze="2"] .u-band::after, body[data-verze="2"] .u-cta-dev::after, body[data-verze="2"] .u-registrace::after, body[data-verze="2"] .u-newsletter::after { background: radial-gradient(circle, #2cb36a40, transparent 70%); }
+body[data-verze="2"] .u-newsletter p, body[data-verze="2"] .u-newsletter .u-drobne { color: #ffffffb3; }
+body[data-verze="2"] .u-newsletter .u-h2, body[data-verze="2"] .u-newsletter .u-eyebrow { color: #fff; }
+body[data-verze="2"] :is(.u-band, .u-cta-dev, .u-registrace, .u-newsletter) .u-eyebrow { color: #8fe3b0; }
+body[data-verze="2"] :is(.u-band, .u-cta-dev, .u-registrace, .u-newsletter) .u-btn--primarni { background: #fff; color: #0a4f2c; box-shadow: 0 12px 28px -14px #000000aa; }
+body[data-verze="2"] :is(.u-band, .u-cta-dev, .u-registrace, .u-newsletter) .u-btn--primarni:hover { background: #e9fbf0; }
+
+/* Urbi v tmavých CTA: stojí vlevo na spodní hraně karty */
+body[data-verze="2"] :is(.u-band, .u-cta-dev, .u-registrace, .u-newsletter):has(> .u-urbi) { grid-template-columns: clamp(130px, 13vw, 190px) 1.1fr 1fr; }
+body[data-verze="2"] :is(.u-band, .u-cta-dev, .u-registrace, .u-newsletter) > .u-urbi {
+  align-self: end; width: 100%; height: auto; margin-bottom: calc(-1 * clamp(28px, 4.4vw, 64px) + 6px);
+  filter: drop-shadow(0 20px 24px #00000059); animation: v2-vznaseni 5s ease-in-out infinite;
+}
+body[data-verze="2"] .u-registrace:has(> .u-urbi) { align-items: start; }
+
+/* Urbi v úvodu podstránky: malý, s bublinou */
+.u-urbiuvod { order: 3; display: flex; align-items: flex-end; gap: 6px; margin-left: auto; }
+.u-urbiuvod__bublina { max-width: 15rem; margin-bottom: 52px; padding: 12px 16px; border-radius: 20px 20px 6px 20px; background: #fff; box-shadow: var(--v2-stin); font-size: .9rem; line-height: 1.4; color: var(--v2-ink); animation: v2-bublina .6s .3s both cubic-bezier(.2, 1.4, .4, 1); }
+.u-urbiuvod .u-urbi { width: clamp(96px, 9vw, 130px); height: auto; filter: drop-shadow(0 16px 18px #1d3b2a33); animation: v2-vznaseni 5s ease-in-out infinite; }
+body[data-verze="2"] .u-listhead .u-urbiuvod { order: 0; margin-left: auto; }
+
+/* Prázdný výsledek a vložené CTA v článku */
+.u-prazdne .u-urbi { width: 150px; height: auto; margin-bottom: 4px; filter: drop-shadow(0 16px 18px #1d3b2a33); }
+p.u-prazdne .u-urbi { display: block; margin: 0 auto 8px; }
+.u-inline-cta .u-urbi { width: 64px; height: auto; flex: none; }
+
+@media (max-width: 64rem) {
+  body[data-verze="2"] :is(.u-band, .u-cta-dev, .u-registrace, .u-newsletter):has(> .u-urbi) { grid-template-columns: 1fr; }
+  body[data-verze="2"] :is(.u-band, .u-cta-dev, .u-registrace, .u-newsletter) > .u-urbi { width: 120px; margin: -10px 0 0; justify-self: start; align-self: start; }
+  .u-urbiuvod { margin-left: 0; }
+  .u-urbiuvod__bublina { margin-bottom: 40px; }
+}
+@media (max-width: 40rem) { .u-urbiuvod { display: none; } }
+@media (prefers-reduced-motion: reduce) { body[data-verze="2"] .u-urbi { animation: none !important; } }
+
+/* Ceník (pro developery): hlavní balíček tmavě zelený místo černého */
+body[data-verze="2"] .u-cena { border-radius: 28px; }
+body[data-verze="2"] .u-cena--hlavni { background: radial-gradient(70% 90% at 100% 0%, #1f9a5933 0%, transparent 70%), linear-gradient(135deg, #05341d 0%, #0a4f2c 50%, #12723f 100%); box-shadow: 0 30px 70px -40px #05341dcc; }
+body[data-verze="2"] .u-btn--tmave { background: #0a4f2c; border-color: #0a4f2c; }
+body[data-verze="2"] .u-btn--tmave:hover { background: #05341d; }
+body[data-verze="2"] .u-topovani, body[data-verze="2"] .u-kroky li, body[data-verze="2"] .u-vyhody > div { border-radius: 24px; }
+
+/* Urbi v kartách ve výpisu projektů */
+.u-promo .u-urbi { width: 120px; height: auto; margin: -6px 0 4px -6px; filter: drop-shadow(0 14px 16px #1d3b2a33); animation: v2-vznaseni 5s ease-in-out infinite; }
+body[data-verze="2"] .u-promo { border-radius: 24px; }
+body[data-verze="2"] .u-promo--tmave { background: radial-gradient(70% 90% at 100% 0%, #1f9a5933 0%, transparent 70%), linear-gradient(135deg, #05341d 0%, #0a4f2c 50%, #12723f 100%); }
+body[data-verze="2"] .u-listhead .u-urbiuvod { order: 3; }

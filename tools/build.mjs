@@ -3,7 +3,7 @@
 // Použití: node tools/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { PUB, ROOT, obecZ, slugify, zeme, nactiChrome, stahniMedia, vzdalenostKm, prepinacVerze } from './build/lib.mjs';
+import { PUB, ROOT, obecZ, slugify, zeme, nactiChrome, stahniMedia, vzdalenostKm, prepinacVerze, nastavVariantu } from './build/lib.mjs';
 import { projekty } from './build/projekty.mjs';
 import { detailProjektu } from './build/projekt.mjs';
 import { lokality, detailLokality } from './build/lokality.mjs';
@@ -83,22 +83,30 @@ if (!hp.includes('u-navcta')) {
 nactiChrome(hp);
 // Přepínač verzí návrhu (současná / verze 2) — jen do HP, chrome pro podstránky se bere bez něj
 hp = hp.replace(/<nav class="u-verze"[\s\S]*?<\/nav>/, '');
-hp = hp.replace('</main>', '</main>' + prepinacVerze('', '1'));
+hp = hp.replace('</main>', '</main>' + prepinacVerze('', '1', ''));
 fs.writeFileSync(path.join(PUB, 'index.html'), hp);
 
 // --- Stránky ----------------------------------------------------------------------------------
-projekty(ctx);
-for (const p of P) detailProjektu(ctx, p);
-lokality(ctx);
-for (const o of obce.values()) detailLokality(ctx, o);
-developeri(ctx);
-for (const d of devs) detailDevelopera(ctx, d);
-magazin(ctx);
-for (const a of ctx.articles) clanek(ctx, a);
-proDevelopery(ctx);
-podminky(ctx);
+function vsechnyStranky() {
+  projekty(ctx);
+  for (const p of P) detailProjektu(ctx, p);
+  lokality(ctx);
+  for (const o of obce.values()) detailLokality(ctx, o);
+  developeri(ctx);
+  for (const d of devs) detailDevelopera(ctx, d);
+  magazin(ctx);
+  for (const a of ctx.articles) clanek(ctx, a);
+  proDevelopery(ctx);
+  podminky(ctx);
+}
+vsechnyStranky();
+// „Verze 2 s maskotem“: stejné stránky do /v2/ (vlastní HP s mapou a Urbim + všechny podstránky v jejím stylu)
+fs.rmSync(path.join(PUB, 'v2'), { recursive: true, force: true });
+fs.rmSync(path.join(PUB, 'v3'), { recursive: true, force: true });
+nastavVariantu('v2');
 hpV2(ctx);
-hpV2(ctx, '3');
+vsechnyStranky();
+nastavVariantu(null);
 
 await stahniMedia();
 console.log(`hotovo: ${P.length} projektů, ${obce.size} lokalit, ${devs.length} developerů, ${ctx.articles.length} článků`);

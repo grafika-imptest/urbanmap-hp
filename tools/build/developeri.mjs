@@ -1,5 +1,5 @@
 // /developeri/ a /developer/<slug>/ — rozcestník a profil developera.
-import { stranka, kartaProjektu, ikona, esc, mil, media, mapa, bodProjektu, zapis, drobecky, plural, sekceHlava, STAVY, KATEGORIE, slugify } from './lib.mjs';
+import { stranka, kartaProjektu, ikona, esc, mil, media, mapa, bodProjektu, zapis, drobecky, plural, sekceHlava, STAVY, KATEGORIE, slugify, urbi, urbiUvod } from './lib.mjs';
 
 // Modifikátor --tmave patří k první (základní) třídě, ne k celému seznamu tříd
 const logo = (d, R, cls = 'u-devlogo') => `<span class="${cls}${d.logoDark ? ` ${cls.split(' ')[0]}--tmave` : ''}">${d.logo ? `<img src="${R}${media(d.logo, 640)}" alt="${esc(d.name)}"/>` : `<b>${esc(d.name.slice(0, 2))}</b>`}</span>`;
@@ -23,7 +23,7 @@ export function developeri({ P, devs, obceSerazene }) {
   const body = `
 <section class="u-wrap u-hero-s">
   ${drobecky(R, [['Developeři']])}
-  <div class="u-hero-s__radek"><div><span class="u-eyebrow">Kdo staví</span><h1 class="u-h1">Developeři</h1></div><p class="u-lead">Firmy, které stavějí projekty v katalogu. U každé najdete, kde staví, co právě prodává a za kolik.</p></div>
+  <div class="u-hero-s__radek"><div><span class="u-eyebrow">Kdo staví</span><h1 class="u-h1">Developeři</h1></div>${urbiUvod('klic', 'Tihle developeři mají projekty na mapě.')}<p class="u-lead">Firmy, které stavějí projekty v katalogu. U každé najdete, kde staví, co právě prodává a za kolik.</p></div>
   <dl class="u-kpi"><div><dt>Developerů</dt><dd>${devs.length}</dd></div><div><dt>Projektů</dt><dd>${P.length}</dd></div><div><dt>Lokalit</dt><dd>${obceSerazene.length}</dd></div>${hodnota ? `<div><dt>Hodnota nabídky</dt><dd>${(hodnota / 1000).toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} mld. Kč</dd></div>` : ''}</dl>
 </section>
 <div class="u-wrap u-logopas" aria-label="Developeři v katalogu"><div class="u-logopas__pas">${[...devs, ...devs].filter((d) => d.logo).map((d) => logo(d, R, 'u-logopas__logo')).join('')}</div></div>
@@ -33,9 +33,9 @@ export function developeri({ P, devs, obceSerazene }) {
     <div class="u-fchips"><button type="button" class="u-fchip" data-devkat="" aria-pressed="true">Vše<span>${devs.length}</span></button>${kats.map(({ k, n }) => `<button type="button" class="u-fchip" data-devkat="${KATEGORIE[k].slug}" aria-pressed="false">${esc(k)}<span>${n}</span></button>`).join('')}</div>
   </div>
   <div class="u-devmrizka" data-devvysledky>${devs.map(karta).join('')}</div>
-  <p class="u-prazdne" data-devprazdne hidden>Žádný developer neodpovídá hledání.</p>
+  <p class="u-prazdne" data-devprazdne hidden>${urbi('lupa')}Žádný developer neodpovídá hledání.</p>
 </section>
-<section class="u-wrap u-sekce"><div class="u-cta-dev">
+<section class="u-wrap u-sekce"><div class="u-cta-dev">${urbi('klic')}
   <div><span class="u-eyebrow u-eyebrow--svetle">Pro developery</span><h2 class="u-h2">Máte projekt? Patří na mapu.</h2><p>Profil developera, projekty s ceníkem a poptávky přímo vám. Balíčky od 990 Kč měsíčně.</p></div>
   <div class="u-row"><a class="u-btn u-btn--primarni" href="${R}pro-developery/">Přidat projekt ${ikona('sipka')}</a><a class="u-btn u-btn--svetle" href="${R}developer/${devs[0].slug}/">Ukázka profilu</a></div>
 </div></section>`;

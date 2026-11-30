@@ -1,7 +1,7 @@
 // /projekty/ — výpis: seznam + mapa vedle sebe, filtry (mapa krajů, posuvníky ceny, investiční profil),
 // konfigurátor „Sestavit hledání“, hlídací pes, porovnání, poptávka z karty.
 // Hledání textem je jen v hlavičce webu (na této stránce filtruje výpis živě) — žádné zdvojené pole.
-import { stranka, kartaProjektu, ikona, esc, KATEGORIE, STAVY, mapa, bodProjektu, zapis, cislo, slugify, ZEME } from './lib.mjs';
+import { stranka, kartaProjektu, ikona, esc, KATEGORIE, STAVY, mapa, bodProjektu, zapis, cislo, slugify, ZEME, urbi, urbiUvod } from './lib.mjs';
 
 // Ikony investičních profilů (stejný význam jako na živém webu)
 const INVEST_IKONY = { pronajem: 'klic', flip: 'kladivo', turisticka: 'stan', studentska: 'cepice', nizky_vstup: 'mince', premium: 'diamant', kratkodoby_pronajem: 'kalhod', yield: 'procenta', rust_lokality: 'rust' };
@@ -26,8 +26,8 @@ export function projekty({ data, P, obceSerazene, devs }) {
   const karty = [];
   P.forEach((p, i) => {
     karty.push(kartaProjektu(p, R));
-    if (i === 5) karty.push(`<aside class="u-promo u-promo--hlidani">${ikona('zvonek', 'u-ico u-ico--velka')}<h3 class="u-h3">Nenašli jste to pravé?</h3><p>Nastavte si hlídání podle aktuálních filtrů. Nové projekty vám pošleme e-mailem.</p><button type="button" class="u-btn u-btn--primarni" data-hlidani="aktualni">Hlídat toto hledání</button></aside>`);
-    if (i === 17) karty.push(`<aside class="u-promo u-promo--tmave"><span class="u-eyebrow u-eyebrow--svetle">Pro developery</span><h3 class="u-h3">Patří sem i váš projekt?</h3><p>Ceník, dostupnost a poptávky přímo vám. Od 990 Kč měsíčně.</p><a class="u-btn u-btn--primarni" href="${R}pro-developery/">Přidat projekt ${ikona('sipka')}</a></aside>`);
+    if (i === 5) karty.push(`<aside class="u-promo u-promo--hlidani">${urbi('zvonek') || ikona('zvonek', 'u-ico u-ico--velka')}<h3 class="u-h3">Nenašli jste to pravé?</h3><p>Nastavte si hlídání podle aktuálních filtrů. Nové projekty vám pošleme e-mailem.</p><button type="button" class="u-btn u-btn--primarni" data-hlidani="aktualni">Hlídat toto hledání</button></aside>`);
+    if (i === 17) karty.push(`<aside class="u-promo u-promo--tmave">${urbi('klic')}<span class="u-eyebrow u-eyebrow--svetle">Pro developery</span><h3 class="u-h3">Patří sem i váš projekt?</h3><p>Ceník, dostupnost a poptávky přímo vám. Od 990 Kč měsíčně.</p><a class="u-btn u-btn--primarni" href="${R}pro-developery/">Přidat projekt ${ikona('sipka')}</a></aside>`);
   });
 
   // --- Stavební bloky filtrů (použité v dropdownech i v konfigurátoru, stav se synchronizuje v JS) ---
@@ -59,7 +59,7 @@ ${histogram(hodnoty, max)}
   const body = `
 <section class="u-wrap u-listhead">
   <div class="u-listhead__titul"><span class="u-eyebrow">${cislo(P.length)} projektů · ${devs.length} developerů · ${cislo(volne)} volných jednotek</span><h1 class="u-h1">Novostavby na mapě</h1></div>
-  <button type="button" class="u-konfcta" data-konfigurator><span class="u-konfcta__ikona">${ikona('posuvnik')}</span><span class="u-konfcta__text"><b>Sestavit hledání</b><span>Místo, typ, rozpočet a investiční profil — ve 4 krocích</span></span>${ikona('sipka')}</button>
+  ${urbiUvod('lupa', 'Řekněte mi, co hledáte, a já to vyfiltruju.')}<button type="button" class="u-konfcta" data-konfigurator><span class="u-konfcta__ikona">${ikona('posuvnik')}</span><span class="u-konfcta__text"><b>Sestavit hledání</b><span>Místo, typ, rozpočet a investiční profil — ve 4 krocích</span></span>${ikona('sipka')}</button>
 </section>
 <nav class="u-wrap u-katpas" aria-label="Typ projektu">
   <button type="button" class="u-kattile" data-filtr="kat" data-hodnota="" aria-pressed="true"><span class="u-kattile__ikona">${ikona('mrizka')}</span><span class="u-kattile__text"><b>Vše</b><span>${P.length}</span></span></button>
@@ -87,7 +87,7 @@ ${histogram(hodnoty, max)}
 </div>
 <div class="u-explorer" data-pohled-aktivni="split">
   <div class="u-explorer__seznam"><div class="u-pgrid" data-vysledky>${karty.join('')}</div>
-  <div class="u-prazdne" data-prazdne hidden>${ikona('hledat', 'u-ico u-ico--velka')}<h3 class="u-h3">Tomu neodpovídá žádný projekt</h3><p>Zkuste uvolnit filtry, nebo si nastavte hlídání a ozveme se, až se něco objeví.</p><div class="u-row"><button type="button" class="u-btn u-btn--obrys" data-zrusit-filtry>Zrušit filtry</button><button type="button" class="u-btn u-btn--primarni" data-hlidani="aktualni">Hlídat</button></div></div></div>
+  <div class="u-prazdne" data-prazdne hidden>${urbi('lupa') || ikona('hledat', 'u-ico u-ico--velka')}<h3 class="u-h3">Tomu neodpovídá žádný projekt</h3><p>Zkuste uvolnit filtry, nebo si nastavte hlídání a ozveme se, až se něco objeví.</p><div class="u-row"><button type="button" class="u-btn u-btn--obrys" data-zrusit-filtry>Zrušit filtry</button><button type="button" class="u-btn u-btn--primarni" data-hlidani="aktualni">Hlídat</button></div></div></div>
   <div class="u-explorer__mapa">${mapa(P.map((p) => bodProjektu(p, R)), { id: 'u-mapa-vypis', vyska: 'plna' })}<button type="button" class="u-map__oblast" data-hledat-v-oblasti hidden>${ikona('hledat')}Hledat v této oblasti</button></div>
 </div>
 <section class="u-wrap u-seo">

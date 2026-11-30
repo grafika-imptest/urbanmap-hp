@@ -1,7 +1,7 @@
 // /pro-developery/ (B2B landing, obsah a ceník ze živého webu) a /podminky/.
 import fs from 'node:fs';
 import path from 'node:path';
-import { PUB, stranka, kartaProjektu, ikona, esc, zapis, drobecky, sekceHlava, cislo } from './lib.mjs';
+import { PUB, stranka, kartaProjektu, ikona, esc, zapis, drobecky, sekceHlava, cislo, urbi } from './lib.mjs';
 
 
 // Hero = stejná sekce „Dostaňte projekt na mapu“ jako na HP (panorama s mapou, domy v popředí, padající piny),
@@ -57,7 +57,7 @@ ${hero}
   ${sekceHlava({ eyebrow: 'Časté dotazy', nadpis: 'Než začnete' })}
   <div class="u-faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}${ikona('plus')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 </section>
-<section class="u-wrap u-sekce" id="registrace"><div class="u-registrace">
+<section class="u-wrap u-sekce" id="registrace"><div class="u-registrace">${urbi('klic')}
   <div><span class="u-eyebrow u-eyebrow--svetle">Registrace</span><h2 class="u-h2">Dostaňte projekt na mapu</h2><p>Nechte nám kontakt a ozveme se s přístupem do účtu. Na Urbanmapu dnes: ${cislo(P.length)} projektů · ${devs.length} developerů.</p></div>
   <form class="u-registrace__form" data-formular="registrace">
     <label class="u-pole u-pole--tmave"><span>Firma</span><input name="firma" autocomplete="organization" required/></label>

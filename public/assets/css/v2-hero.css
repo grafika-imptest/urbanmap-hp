@@ -1,0 +1,111 @@
+/* Urbanmap — verze 2 s maskotem: úvod HP s mapou a Urbim (převzato z bývalé verze 3).
+   Tmavě modrá → zelená přes celý úvod, dolů se ztrácí do světla; hlavička nad ním průhledná a světlá na tmavém. */
+body[data-verze="2"] {
+  --v3-zelena: #078c44;
+  --v3-grad: linear-gradient(105deg in oklch, #06803f 0%, #109a4c 55%, #2cb36a 100%);
+}
+
+/* --- Pozadí úvodu (běží i pod hlavičkou) --- */
+body[data-verze="2"] .v3-hero {
+  position: relative; overflow: visible; overflow-x: clip; margin-top: -64px; padding: calc(64px + clamp(28px, 3.5vw, 48px)) 0 clamp(32px, 4vw, 56px);
+  background:
+    linear-gradient(180deg, #fffdf900 0%, #fffdf900 52%, #fffdf959 66%, #fffdf9d9 82%, var(--v2-papir) 94%),
+    radial-gradient(42% 46% at 100% 4%, #f7a07294 0%, #f7a07240 42%, transparent 72%),
+    radial-gradient(32% 34% at 88% 40%, #f7a0723d 0%, transparent 70%),
+    radial-gradient(30% 30% at 0% 58%, #f7a07233 0%, transparent 70%),
+    radial-gradient(55% 45% at 22% 0%, #1f6fa859 0%, transparent 70%),
+    radial-gradient(45% 55% at 12% 52%, #1d9a5559 0%, transparent 70%),
+    linear-gradient(180deg, #0b2238 0%, #0b2a44 10%, #0a3a3c 28%, #073d21 50%, #0b5230 72%, #0f6a3a 100%);
+}
+body[data-verze="2"] .v3-hero .v2-hero__blob { display: none; }
+body[data-verze="2"] .v3-hero .v2-h1 { color: #fff; font-weight: 600; letter-spacing: -.05em; }
+body[data-verze="2"] .v3-hero .v2-h1 em { background: linear-gradient(100deg, #7fe0a6, #c9f5d9); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+body[data-verze="2"] .v3-hero .v2-lead { color: #ffffffb8; }
+
+/* --- Hlavička nad tmavým úvodem (třídy přepíná urbi.js) --- */
+body[data-verze="2"] .katalog-module__1b44Qq__hlavicka { transition: background-color .35s, box-shadow .35s, border-color .35s; }
+body[data-verze="2"] .katalog-module__1b44Qq__hlavicka.v3-tmava { background: transparent; border-bottom-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body[data-verze="2"] .katalog-module__1b44Qq__hlavicka.v3-tmava.v3-odrolovano { background: #0b2238c7; -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+body[data-verze="2"] .v3-tmava .kopie-logo { color: #fff; }
+body[data-verze="2"] .v3-tmava .katalog-module__1b44Qq__navOdkaz { color: #ffffffc7; }
+body[data-verze="2"] .v3-tmava .katalog-module__1b44Qq__navOdkaz:hover,
+body[data-verze="2"] .v3-tmava .katalog-module__1b44Qq__navOdkaz[aria-current] { color: #fff; background: #ffffff1a; }
+body[data-verze="2"] .v3-tmava .katalog-module__1b44Qq__hlavickaHledani { background: #ffffff14; border-color: #ffffff2e; color: #ffffffa6; }
+body[data-verze="2"] .v3-tmava .katalog-module__1b44Qq__hlavickaHledani:focus-within { border-color: #ffffff80; }
+body[data-verze="2"] .v3-tmava .katalog-module__1b44Qq__hlavickaHledani input { color: #fff; }
+body[data-verze="2"] .v3-tmava .katalog-module__1b44Qq__hlavickaHledani input::placeholder { color: #ffffff8c; }
+body[data-verze="2"] .v3-tmava .katalog-module__1b44Qq__burger span { background: #fff; }
+
+/* --- Rozvržení: nadpis nahoře, Urbi vlevo ukazuje na velkou mapu --- */
+.v3-hero__hlava { display: grid; justify-items: center; text-align: center; gap: 14px; }
+.v3-hero__hlava .v2-h1 { font-size: clamp(2.5rem, 4.6vw, 4.4rem); }
+.v3-hero__hlava .v2-lead { max-width: 40rem; }
+.v3-hero__scena { display: grid; grid-template-columns: minmax(180px, 250px) minmax(0, 1fr); gap: 8px; align-items: center; margin-top: clamp(20px, 2.6vw, 32px); }
+.v3-hledani { position: absolute; z-index: 3; left: 50%; top: 22px; translate: -50% 0; width: min(calc(100% - 40px), 34rem); margin: 0; }
+.v3-hero__urbi { position: relative; z-index: 5; display: grid; justify-items: center; align-self: center; padding-top: 90px; padding-bottom: 34px; }
+.v3-hero__urbi::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 58%; width: min(108%, 310px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #3fc47a40 0%, #3fc47a14 45%, transparent 70%); filter: blur(10px); pointer-events: none; }
+.v3-stin { position: absolute; left: 50%; bottom: 6px; width: 62%; height: 22px; translate: -40% 0; border-radius: 50%; background: radial-gradient(closest-side, #00000080, #00000033 55%, transparent); opacity: .55; filter: blur(2px); animation: v3-stin 5s ease-in-out infinite; pointer-events: none; }
+@keyframes v3-stin { 50% { transform: scale(.72); opacity: .3; } }
+.v3-bublina { left: -6px; top: 0; max-width: 15.5rem; padding-right: 34px; animation-delay: .6s; transition: opacity .25s, transform .25s; }
+.v3-urbi-telo { position: relative; width: 112%; max-width: 300px; margin-right: -22%; animation: v3-let 5s ease-in-out infinite; }
+@keyframes v3-let { 50% { transform: translateY(-16px) rotate(-1deg); } }
+.v3-urbi-natoceni { position: relative; transform: perspective(800px) rotateY(var(--urbi-ry, 0deg)) rotateX(var(--urbi-rx, 0deg)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+.v3-maskot--ukazuje { position: relative; width: 100%; filter: drop-shadow(0 10px 14px #1d3b2a26); transition: opacity .14s, scale .14s; }
+.v3-maskot--ukazuje.je-vymena { opacity: 0; scale: .96; }
+.v3-oci { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .14s; }
+.v3-zornice { transition: transform .12s linear; }
+.je-lupa .v3-oci { opacity: 0; }
+
+/* mapa na tmavém: světlý lem a hluboký stín */
+.v3-hero__mapa { position: relative; z-index: 1; isolation: isolate; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1px #ffffff26, 0 1px 0 8px #ffffff1f, 0 40px 90px -40px #000000a6, 0 8px 24px -12px #00000059; }
+.v3-hero__mapa .u-map { height: clamp(440px, calc(100svh - 300px), 640px); border-radius: 30px; overflow: hidden; }
+.v3-hero__stitek { position: absolute; z-index: 2; left: 22px; bottom: 26px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #ffffffeb; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 8px 20px -12px #0000004d; font-weight: 600; font-size: .9rem; color: var(--v2-ink); }
+.v3-hero__stitek i { width: 8px; height: 8px; border-radius: 50%; background: var(--v3-grad); box-shadow: 0 0 0 4px #18a45826; }
+.v3-hero__otevrit { position: absolute; z-index: 2; right: 22px; bottom: 22px; }
+.v3-hero__mapa .maplibregl-ctrl-top-right { top: 84px; }
+.v3-rychle { justify-content: center; margin-top: 20px; }
+
+/* --- Čísla (styl Portu) s napočítáním --- */
+.v3-cisla { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px clamp(32px, 6vw, 110px); margin: clamp(32px, 3.5vw, 52px) auto 0; padding: clamp(24px, 2.5vw, 36px) 0 0; position: relative; }
+.v3-cisla::before { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(100%, 900px); height: 1px; background: linear-gradient(90deg, transparent, #078c4440 20%, #f7a07259 50%, #078c4440 80%, transparent); }
+.v3-cisla > div { display: grid; justify-items: center; text-align: center; }
+.v3-cisla dd { margin: 0; font-family: var(--k-display); font-weight: 600; font-size: clamp(2.6rem, 4.4vw, 4.4rem); line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums;
+  background: linear-gradient(100deg in oklch, #06803f 0%, #18a458 60%, #4cc184 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .05em; }
+.v3-cisla dt { margin-top: 6px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--v2-ink-60); }
+
+/* --- Urbi reaguje (bublina, zavření, lupa při hledání) --- */
+.v3-bublina.je-nova { animation: v3-bublina-nova .35s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes v3-bublina-nova { from { transform: scale(.94); } }
+.v3-bublina__zavrit { position: absolute; top: 6px; right: 8px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; color: #8a8f96; font: 600 18px/1 system-ui, sans-serif; cursor: pointer; }
+.v3-bublina__zavrit:hover { background: #f0f2f1; color: var(--v2-ink); }
+.je-ticho .v3-bublina { opacity: 0; transform: translateY(8px) scale(.96); pointer-events: none; }
+.je-skok .v3-urbi-telo { animation: v3-skok .5s cubic-bezier(.2, 1.6, .4, 1), v3-let 5s .5s ease-in-out infinite; }
+@keyframes v3-skok { 40% { transform: translateY(-26px) rotate(3deg); } }
+.v3-tecky { display: inline-flex; gap: 3px; vertical-align: middle; }
+.v3-tecky i { width: 5px; height: 5px; border-radius: 50%; background: var(--v3-zelena); animation: v3-tecka 1s infinite; }
+.v3-tecky i:nth-child(2) { animation-delay: .15s; } .v3-tecky i:nth-child(3) { animation-delay: .3s; }
+@keyframes v3-tecka { 50% { opacity: .25; transform: translateY(-2px); } }
+
+@media (prefers-reduced-motion: reduce) { .v3-stin, .v3-urbi-telo { animation: none; } }
+@media (max-width: 64rem) {
+  .v3-hero__scena { grid-template-columns: 1fr; }
+  .v3-hero__urbi { grid-template-columns: auto 1fr; align-items: center; justify-items: start; padding: 0 0 18px; gap: 8px; }
+  .v3-hero__urbi::before { left: 75px; width: 170px; top: 50%; }
+  .v3-urbi-telo { width: 150px; margin: 0; grid-row: 1; }
+  .v3-stin { left: 75px; width: 110px; translate: -50% 0; bottom: 4px; }
+  .v3-bublina { position: relative; left: 0; top: 0; grid-column: 2; grid-row: 1; }
+  .v3-cisla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+}
+@media (max-width: 40rem) {
+  .v3-hero__hlava { justify-items: start; text-align: left; }
+  .v3-urbi-telo { width: 110px; }
+  .v3-hero__urbi::before { left: 55px; width: 125px; }
+  .v3-stin { left: 55px; width: 80px; }
+  .v3-hero__mapa .u-map { height: 460px; }
+  .v3-hledani { top: 12px; width: calc(100% - 24px); flex-wrap: nowrap; border-radius: 999px; padding: 6px 6px 6px 14px; }
+  .v3-hledani .v2-btn { width: auto; height: 42px; padding: 0 16px; }
+  .v3-hledani .v2-btn .u-ico { display: none; }
+  .v3-hero__stitek { display: none; }
+  .v3-hero__otevrit { left: 16px; right: 16px; bottom: 16px; }
+  .v3-rychle { justify-content: start; }
+}

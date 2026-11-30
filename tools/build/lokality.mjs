@@ -1,6 +1,6 @@
 // /lokality/ a /lokalita/<obec>/ — rozcestník s mapou, zeměmi a datovou tabulkou; detail jako „area guide“ nad reálnými daty.
 // Všechna čísla se počítají z projektů v katalogu (počty, ceny od, průměr Kč/m², volné jednotky).
-import { stranka, kartaProjektu, ikona, esc, kc, mil, media, mapa, bodProjektu, zapis, drobecky, cislo, plural, sekceHlava, pasHlidani, ZEME, KATEGORIE } from './lib.mjs';
+import { stranka, kartaProjektu, ikona, esc, kc, mil, media, mapa, bodProjektu, zapis, drobecky, cislo, plural, sekceHlava, pasHlidani, ZEME, KATEGORIE, urbiUvod } from './lib.mjs';
 
 const bodObce = (o, R) => ({ id: o.slug, lat: o.lat, lon: o.lon, n: o.name, c: `${o.projekty.length} ${plural(o.projekty.length, 'projekt', 'projekty', 'projektů')}`, h: `${R}lokalita/${o.slug}/`, i: o.foto[0] ? R + media(o.foto[0], 640) : '', pocet: o.projekty.length });
 
@@ -13,7 +13,7 @@ export function lokality({ P, obceSerazene }) {
   const body = `
 <section class="u-wrap u-hero-s">
   ${drobecky(R, [['Lokality']])}
-  <div class="u-hero-s__radek"><div><span class="u-eyebrow">${obceSerazene.length} lokalit · ${zeme.length} ${plural(zeme.length, 'země', 'země', 'zemí')}</span><h1 class="u-h1">Kde se staví</h1></div>
+  <div class="u-hero-s__radek"><div><span class="u-eyebrow">${obceSerazene.length} lokalit · ${zeme.length} ${plural(zeme.length, 'země', 'země', 'zemí')}</span><h1 class="u-h1">Kde se staví</h1></div>${urbiUvod('ukazuje', 'Tady je přehled všech míst s novostavbami.')}
   <p class="u-lead">Každé místo s počtem projektů, cenou od a průměrnou cenou za metr. Vyberte lokalitu na mapě, nebo si seřaďte tabulku podle toho, co je pro vás důležité.</p></div>
   <div class="u-zeme" role="tablist" aria-label="Země">
     ${zeme.map(({ z, t, obce }, i) => `<button type="button" role="tab" class="u-zeme__tab" data-zeme="${z}" aria-selected="${i ? 'false' : 'true'}"><b>${t}</b><span>${obce.reduce((a, o) => a + o.projekty.length, 0)} projektů</span></button>`).join('')}
