@@ -22,7 +22,7 @@ body[data-verze="2"] .u-fdrop__panel, body[data-verze="2"] .u-dialog__okno { bor
 
 /* Karty projektů, lokalit, developerů a článků: bez rámečku, měkký stín, výraznější zaoblení */
 body[data-verze="2"] .u-pcard, body[data-verze="2"] .u-lokkarta, body[data-verze="2"] .u-devkarta, body[data-verze="2"] .u-kattile, body[data-verze="2"] .u-konfcta,
-body[data-verze="2"] .u-leadbox, body[data-verze="2"] .u-kalk, body[data-verze="2"] .u-kpi > *, body[data-verze="2"] .u-minikarta, body[data-verze="2"] .u-devblok {
+body[data-verze="2"] .u-leadbox, body[data-verze="2"] .u-kalk, body[data-verze="2"] .u-minikarta, body[data-verze="2"] .u-devblok {
   border-color: transparent; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px #0000000a, 0 14px 40px -28px #1d3b2a4d;
 }
 body[data-verze="2"] .u-pcard:hover, body[data-verze="2"] .u-lokkarta:hover, body[data-verze="2"] .u-devkarta:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px #0000000a, var(--v2-stin); }
@@ -92,3 +92,10 @@ body[data-verze="2"] .u-topovani, body[data-verze="2"] .u-kroky li, body[data-ve
 body[data-verze="2"] .u-promo { border-radius: 24px; }
 body[data-verze="2"] .u-promo--tmave { background: radial-gradient(70% 90% at 100% 0%, #1f9a5933 0%, transparent 70%), linear-gradient(135deg, #05341d 0%, #0a4f2c 50%, #12723f 100%); }
 body[data-verze="2"] .u-listhead .u-urbiuvod { order: 3; }
+
+/* Urbi v tmavých CTA svisle na střed (dřív stál na spodní hraně a působil moc nízko) */
+body[data-verze="2"] :is(.u-band, .u-cta-dev, .u-registrace, .u-newsletter) > .u-urbi { align-self: center; margin-block: -12px 0; }
+/* KPI pás: jeden zaoblený celek (jednotlivé buňky bez vlastního zaoblení, jinak u předělů vznikaly kousky) */
+body[data-verze="2"] .u-kpi { border-radius: 24px; overflow: hidden; border-color: transparent; box-shadow: 0 0 0 1px #0000000a, 0 14px 40px -28px #1d3b2a4d; }
+/* Urbi s kalkulačkou na detailu projektu — sedí na pravém horním rohu kalkulačky */
+.u-urbi--kalk { display: block; position: relative; z-index: 1; width: clamp(84px, 8vw, 110px); height: auto; margin: -12px 18px -38px auto; filter: drop-shadow(0 14px 16px #1d3b2a33); animation: v2-vznaseni 5s ease-in-out infinite; }
