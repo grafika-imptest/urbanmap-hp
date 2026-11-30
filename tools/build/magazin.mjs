@@ -23,7 +23,7 @@ export function magazin({ articles, obceSerazene, P }) {
   const body = `
 <section class="u-wrap u-hero-s">
   ${drobecky(R, [['Magazín']])}
-  <div class="u-hero-s__radek"><div><span class="u-eyebrow">Průvodci, trh a lokality</span><h1 class="u-h1">Magazín</h1></div>${urbiUvod('mava', 'Rady, jak vybrat a koupit novostavbu.')}<p class="u-lead">Jak vybrat a koupit novostavbu, co číst v ceníku a jak počítat výnos. Píšeme pro kupující i investory.</p></div>
+  <div class="u-hero-s__radek"><div><span class="u-eyebrow">Průvodci, trh a lokality</span><h1 class="u-h1">Magazín</h1></div>${urbiUvod('cteni', 'Rady, jak vybrat a koupit novostavbu.')}<p class="u-lead">Jak vybrat a koupit novostavbu, co číst v ceníku a jak počítat výnos. Píšeme pro kupující i investory.</p></div>
   <nav class="u-fchips u-fchips--taby" aria-label="Kategorie" data-magfiltr><button type="button" class="u-fchip" data-kategorie="" aria-pressed="true">Vše<span>${articles.length}</span></button>${kategorie.map(({ k, n }) => `<button type="button" class="u-fchip" data-kategorie="${slugify(k)}" aria-pressed="false">${esc(k)}<span>${n}</span></button>`).join('')}</nav>
 </section>
 <section class="u-wrap u-maghlavni">${karta(hlavni, R, true)}<div class="u-magmrizka" data-magvysledky>${dalsi.map((a) => karta(a, R)).join('')}</div></section>
@@ -31,7 +31,7 @@ export function magazin({ articles, obceSerazene, P }) {
   ${sekceHlava({ eyebrow: 'Rovnou do katalogu', nadpis: 'Nejhledanější kombinace' })}
   <div class="u-kombinace">${kombinace.map((x) => `<a href="${x.h}"><b>${esc(x.t)}</b><span>${x.n} ${x.n === 1 ? 'projekt' : x.n < 5 ? 'projekty' : 'projektů'}</span>${ikona('sipka')}</a>`).join('')}</div>
 </section>
-<section class="u-wrap u-sekce"><div class="u-newsletter">${urbi('mava')}
+<section class="u-wrap u-sekce"><div class="u-newsletter">${urbi('dopis')}
   <div><span class="u-eyebrow u-eyebrow--svetle">${ikona('mail')} Newsletter</span><h2 class="u-h2">Novinky z trhu novostaveb</h2><p>Jednou za měsíc nové projekty, průvodci a data z katalogu. Žádný spam.</p></div>
   <form class="u-newsletter__form" data-formular="newsletter"><label class="u-pole u-pole--tmave"><span>E-mail</span><input type="email" name="email" placeholder="vas@email.cz" required/></label><button class="u-btn u-btn--primarni">Odebírat ${ikona('sipka')}</button><p class="u-drobne">Bez spamu, odhlásit jde jedním klikem.</p><div class="u-dialog__hotovo" hidden>${ikona('check')}<p>V náhledu se nic neukládá.</p></div></form>
 </div></section>`;

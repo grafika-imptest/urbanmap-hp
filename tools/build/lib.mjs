@@ -175,10 +175,10 @@ let VARIANTA = null;
 export const nastavVariantu = (v) => { VARIANTA = v; };
 export const jeV2 = () => VARIANTA === 'v2';
 // Maskot Urbi jen ve verzi 2. Cestu doplní stranka() (@@R@@ → R), takže jde vložit i tam, kde R není po ruce.
-const ROZMER_URBI = { mava: 695, lupa: 746, klic: 712, zvonek: 643, ukazuje: 676 };
+const ROZMER_URBI = { mava: 695, lupa: 746, klic: 712, zvonek: 643, ukazuje: 676, cteni: 839, dalekohled: 671, mapa: 666, helma: 787, dopis: 614, checklist: 829, krci: 612, kalkulacka: 962 };
 export const urbi = (poza, cls = '') => (jeV2() ? `<img class="u-urbi u-urbi--${poza}${cls ? ' ' + cls : ''}" src="@@R@@assets/img/maskot/${poza}.webp" alt="" width="720" height="${ROZMER_URBI[poza] || 700}" loading="lazy" decoding="async"/>` : '');
 // Urbi s bublinou do úvodu podstránky
-export const urbiUvod = (poza, text) => (jeV2() ? `<div class="u-urbiuvod" aria-hidden="true"><span class="u-urbiuvod__bublina">${text}</span>${urbi(poza)}</div>` : '');
+export const urbiUvod = (poza, text) => (jeV2() ? `<div class="u-urbiuvod" aria-hidden="true"><span class="u-urbiuvod__bublina">${text}</span>${urbi(poza).replace(' loading="lazy"', ' fetchpriority="high"')}</div>` : '');
 
 export function stranka({ R = '', title, description = '', active = '', body, mapa = false, bodyAttr = '', ogImage = '', head = '' }) {
   body = body.replaceAll('@@R@@', R);

@@ -1,7 +1,7 @@
 // /projekt/<id>/ — detail projektu. Pořadí sekcí podle benchmarku (docs/benchmark.md):
 // galerie → klíčová fakta → dispozice s poptávkou → vybavení → lokalita → financování → developer → podobné.
 // Sticky poptávkový box vpravo, na mobilu spodní lišta. Jen reálná data — co web nemá, tu není.
-import { stranka, kartaProjektu, ikona, ikonaVybaveni, esc, kc, mil, media, mapa, bodProjektu, zapis, drobecky, stitekStavu, kategorieProjektu, lifestyleProjektu, KATEGORIE, cenaProjektu, vzdalenostKm, plural, sekceHlava, pasHlidani, ZEME } from './lib.mjs';
+import { stranka, kartaProjektu, ikona, ikonaVybaveni, esc, kc, mil, media, mapa, bodProjektu, zapis, drobecky, stitekStavu, kategorieProjektu, lifestyleProjektu, KATEGORIE, cenaProjektu, vzdalenostKm, plural, sekceHlava, pasHlidani, ZEME, urbi } from './lib.mjs';
 
 export function detailProjektu({ P, devBySlug, obce, articles }, p) {
   const R = '../../';
@@ -86,7 +86,7 @@ ${galerie}
   </section>
   ${p.priceFrom ? `<section id="financovani" class="u-dsekce">
     ${sekceHlava({ eyebrow: 'Financování', nadpis: 'Kolik by dělala splátka', text: 'Orientační výpočet anuitní splátky. Sazbu a podmínky si ověřte u banky.' })}
-    <form class="u-kalk" data-kalkulacka>
+    ${urbi('kalkulacka', 'u-urbi--kalk')}<form class="u-kalk" data-kalkulacka>
       <label class="u-pole"><span>Cena nemovitosti</span><input inputmode="numeric" name="cena" value="${p.priceFrom}"/></label>
       <label class="u-pole"><span>Vlastní zdroje (%)</span><input type="range" name="vlastni" min="10" max="60" step="5" value="20"/><output data-vystup="vlastni">20 %</output></label>
       <label class="u-pole"><span>Úroková sazba (% p. a.)</span><input inputmode="decimal" name="sazba" value="4,9"/></label>
