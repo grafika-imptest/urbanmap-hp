@@ -7,7 +7,7 @@ body[data-verze="2"] .katalog-module__1b44Qq__stranka { --k-r: 24px; --k-accent-
 body[data-verze="2"] .u-page {
   background:
     radial-gradient(55% 520px at 8% 0%, #e2f5e9 0%, transparent 70%),
-    radial-gradient(45% 460px at 100% 0%, #ffeedd 0%, transparent 70%),
+    radial-gradient(45% 460px at 100% 0%, #e3f3f2 0%, transparent 70%),
     var(--v2-papir);
 }
 body[data-verze="2"] .u-h1 { letter-spacing: -.045em; }

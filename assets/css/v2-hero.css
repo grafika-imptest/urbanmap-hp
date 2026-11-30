@@ -10,9 +10,9 @@ body[data-verze="2"] .v3-hero {
   position: relative; overflow: visible; overflow-x: clip; margin-top: -64px; padding: calc(64px + clamp(28px, 3.5vw, 48px)) 0 clamp(32px, 4vw, 56px);
   background:
     linear-gradient(180deg, #fffdf900 0%, #fffdf900 52%, #fffdf959 66%, #fffdf9d9 82%, var(--v2-papir) 94%),
-    radial-gradient(42% 46% at 100% 4%, #f7a07294 0%, #f7a07240 42%, transparent 72%),
-    radial-gradient(32% 34% at 88% 40%, #f7a0723d 0%, transparent 70%),
-    radial-gradient(30% 30% at 0% 58%, #f7a07233 0%, transparent 70%),
+    radial-gradient(42% 46% at 100% 4%, #1f9a8a59 0%, #1f9a8a1f 42%, transparent 72%),
+    radial-gradient(32% 34% at 88% 40%, #2cb36a2e 0%, transparent 70%),
+    radial-gradient(30% 30% at 0% 58%, #1f6fa82e 0%, transparent 70%),
     radial-gradient(55% 45% at 22% 0%, #1f6fa859 0%, transparent 70%),
     radial-gradient(45% 55% at 12% 52%, #1d9a5559 0%, transparent 70%),
     linear-gradient(180deg, #0b2238 0%, #0b2a44 10%, #0a3a3c 28%, #073d21 50%, #0b5230 72%, #0f6a3a 100%);
@@ -67,7 +67,7 @@ body[data-verze="2"] .v3-tmava .katalog-module__1b44Qq__burger span { background
 
 /* --- Čísla (styl Portu) s napočítáním --- */
 .v3-cisla { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px clamp(32px, 6vw, 110px); margin: clamp(32px, 3.5vw, 52px) auto 0; padding: clamp(24px, 2.5vw, 36px) 0 0; position: relative; }
-.v3-cisla::before { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(100%, 900px); height: 1px; background: linear-gradient(90deg, transparent, #078c4440 20%, #f7a07259 50%, #078c4440 80%, transparent); }
+.v3-cisla::before { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(100%, 900px); height: 1px; background: linear-gradient(90deg, transparent, #078c4440 20%, #2cb36a59 50%, #078c4440 80%, transparent); }
 .v3-cisla > div { display: grid; justify-items: center; text-align: center; }
 .v3-cisla dd { margin: 0; font-family: var(--k-display); font-weight: 600; font-size: clamp(2.6rem, 4.4vw, 4.4rem); line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums;
   background: linear-gradient(100deg in oklch, #06803f 0%, #18a458 60%, #4cc184 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .05em; }
