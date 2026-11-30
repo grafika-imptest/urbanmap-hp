@@ -8,8 +8,6 @@
   var bublina = text.parentElement;
   var img = urbi.querySelector('[data-urbi-poza]');
   var vychozi = text.innerHTML;
-  var zdroje = { ukazuje: img.getAttribute('src'), lupa: img.dataset.lupa };
-  new Image().src = zdroje.lupa; // přednačíst, ať výměna pózy neblikne
 
   var KLIC = 'urbi-bublina-skryta';
   var skryta = false;
@@ -27,11 +25,8 @@
       bublina.classList.remove('je-nova'); void bublina.offsetWidth; bublina.classList.add('je-nova');
       text.innerHTML = html;
     }
-    var src = zdroje[poza || 'ukazuje'];
-    if (img.getAttribute('src') !== src) {
-      img.classList.add('je-vymena');
-      setTimeout(function () { img.setAttribute('src', src); img.classList.remove('je-vymena'); urbi.classList.toggle('je-lupa', poza === 'lupa'); }, 140);
-    }
+    // Póza se nemění výměnou obrázku (problikávalo), ale prolnutím dvou vrstev přes třídu
+    urbi.classList.toggle('je-lupa', poza === 'lupa');
   }
   var zpet = function () { rekni(vychozi, 'ukazuje'); };
 
