@@ -199,3 +199,10 @@ body[data-verze="2"] .v2-karty { grid-template-columns: repeat(4, minmax(0, 1fr)
 @media (max-width: 40rem) { body[data-verze="2"] .v2-karty { grid-template-columns: 1fr; } }
 body[data-verze="2"] .v2-mesta { grid-auto-rows: clamp(220px, 15vw, 320px); }
 body[data-verze="2"] .v2-clanek img { aspect-ratio: 16 / 10; }
+
+/* Širší monitory: nadpis v bloku pro developery na jeden řádek */
+@media (min-width: 75rem) {
+  body[data-verze="2"] .v2-dev__text { max-width: none; }
+  body[data-verze="2"] .v2-dev .v2-h2 { white-space: nowrap; }
+  body[data-verze="2"] .v2-dev__text p { max-width: 44rem; }
+}
