@@ -99,3 +99,11 @@ body[data-verze="2"] :is(.u-band, .u-cta-dev, .u-registrace, .u-newsletter) > .u
 body[data-verze="2"] .u-kpi { border-radius: 24px; overflow: hidden; border-color: transparent; box-shadow: 0 0 0 1px #0000000a, 0 14px 40px -28px #1d3b2a4d; }
 /* Urbi s kalkulačkou na detailu projektu — sedí na pravém horním rohu kalkulačky */
 .u-urbi--kalk { display: block; position: relative; z-index: 1; width: clamp(84px, 8vw, 110px); height: auto; margin: -12px 18px -38px auto; filter: drop-shadow(0 14px 16px #1d3b2a33); animation: v2-vznaseni 5s ease-in-out infinite; }
+
+/* Kalkulačka na detailu projektu: nadpis + odstavec pod sebou vlevo, Urbi vpravo, kalkulačka hned pod nimi */
+body[data-verze="2"] #financovani { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; }
+body[data-verze="2"] #financovani > .u-shead { grid-column: 1; display: grid; gap: 10px; justify-items: start; margin-bottom: 18px; }
+body[data-verze="2"] #financovani > .u-shead .u-shead__aside { text-align: left; margin: 0; max-width: 46rem; }
+body[data-verze="2"] #financovani > .u-urbi--kalk { grid-column: 2; grid-row: 1; margin: 0 24px -22px 0; width: clamp(96px, 8vw, 124px); }
+body[data-verze="2"] #financovani > .u-kalk { grid-column: 1 / -1; }
+@media (max-width: 40rem) { body[data-verze="2"] #financovani > .u-urbi--kalk { width: 76px; margin-right: 6px; } }
