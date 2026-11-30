@@ -189,3 +189,13 @@ body[data-verze="2"] .v2-hlidani .v2-btn--zelene:hover, body[data-verze="2"] .v2
 body[data-verze="2"] .v2-dev .v2-btn--svetle { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #ffffff59; }
 body[data-verze="2"] .v2-dev .v2-btn--svetle:hover { box-shadow: inset 0 0 0 1.5px #fff; }
 body[data-verze="2"] .v2-maskot--zvonek, body[data-verze="2"] .v2-maskot--klic { filter: drop-shadow(0 28px 30px #00000059); }
+
+/* Verze 2: celá HP do krajů jako současná verze (na širokých monitorech bez prázdných okrajů) */
+body[data-verze="2"] .v2-wrap { width: auto; max-width: none; margin-inline: var(--k-gutter, clamp(18px, 2.6vw, 56px)); }
+body[data-verze="2"] .v3-hero__scena { grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); }
+body[data-verze="2"] .v3-hero__mapa .u-map { height: clamp(460px, calc(100svh - 280px), 760px); }
+body[data-verze="2"] .v2-karty { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 87.5rem) { body[data-verze="2"] .v2-karty { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { body[data-verze="2"] .v2-karty { grid-template-columns: 1fr; } }
+body[data-verze="2"] .v2-mesta { grid-auto-rows: clamp(220px, 15vw, 320px); }
+body[data-verze="2"] .v2-clanek img { aspect-ratio: 16 / 10; }
